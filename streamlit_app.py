@@ -40,11 +40,11 @@ st.markdown("""<style>
     font-size: 0.9rem;
     color: #374151;
 }
-</style>""", unsafe_html=True)
+</style>""", unsafe_allow_html=True)
 
 # App Title & Description
-st.markdown('<div class="main-header">🎯 Redrob Candidate Discovery</div>', unsafe_html=True)
-st.markdown('<div class="sub-header">An automated 3-stage intelligence pipeline to filter, score, and rank candidates for ML & data engineering roles.</div>', unsafe_html=True)
+st.markdown('<div class="main-header">🎯 Redrob Candidate Discovery</div>', unsafe_allow_html=True)
+st.markdown('<div class="sub-header">An automated 3-stage intelligence pipeline to filter, score, and rank candidates for ML & data engineering roles.</div>', unsafe_allow_html=True)
 
 # Display Pipeline Stages
 st.write("### ⚙️ Pipeline Architecture")
@@ -57,7 +57,7 @@ with col1:
     <div class="stage-desc">
         Removes candidates inactive for > 6 months or working in HR, Marketing, or Sales roles.
     </div>
-</div>""", unsafe_html=True)
+</div>""", unsafe_allow_html=True)
 
 with col2:
     st.markdown("""<div class="stage-card">
@@ -65,7 +65,7 @@ with col2:
     <div class="stage-desc">
         Calculates weights for location matches, experience (4-10 yrs), GitHub score, and career history.
     </div>
-</div>""", unsafe_html=True)
+</div>""", unsafe_allow_html=True)
 
 with col3:
     st.markdown("""<div class="stage-card">
@@ -73,7 +73,7 @@ with col3:
     <div class="stage-desc">
         Selects the top 100 profiles, normalizes scores, generates summary reasonings, and exports to CSV.
     </div>
-</div>""", unsafe_html=True)
+</div>""", unsafe_allow_html=True)
 
 st.markdown("---")
 
