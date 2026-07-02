@@ -83,51 +83,57 @@ st.write("### 🚀 Pipeline Execution")
 # Check if candidates.jsonl is present and display error if missing
 dataset_missing = not os.path.exists("candidates.jsonl")
 if dataset_missing:
-    st.error("❌ **Dataset Missing**: `candidates.jsonl` was not found in the current directory. The pipeline cannot run without this file.")
+    st.error("❌ **Dataset Missing**: `candidates.jsonl` was not found in the current directory.")
+    st.info("💡 **How to solve**: Upload your `candidates.jsonl` file below to enable running the pipeline on Streamlit Cloud.")
+    
+    uploaded_file = st.file_uploader("Upload candidates.jsonl (supports up to 1GB)", type=["jsonl"])
+    if uploaded_file is not None:
+        with st.spinner("Saving uploaded file to directory (this may take a few moments)..."):
+            with open("candidates.jsonl", "wb") as f:
+                f.write(uploaded_file.getbuffer())
+        st.success("🎉 File uploaded successfully! Ready to execute.")
+        st.rerun()
 
 if st.button("Execute Ranking Pipeline", type="primary", use_container_width=True, disabled=dataset_missing):
-    if dataset_missing:
-        st.error("Cannot execute pipeline because `candidates.jsonl` is missing.")
-    else:
-        # Use st.status to show step-by-step execution progress nicely
-        with st.status("Executing pipeline stages...", expanded=True) as status:
-            
-            # Stage 1 Execution
-            status.update(label="Stage 1: Filtering candidates...", state="running")
-            res1 = subprocess.run([sys.executable, "step1_filter.py"], capture_output=True, text=True)
-            if res1.returncode != 0:
-                st.error(f"Error in step1_filter.py (Exit Code: {res1.returncode})")
-                st.code(res1.stderr, language="bash")
-                status.update(label="Pipeline failed at Stage 1", state="error")
-                st.stop()
-            st.write("✔️ **Stage 1 (Filter) Completed:**")
-            st.code(res1.stdout.strip())
-            
-            # Stage 2 Execution
-            status.update(label="Stage 2: Scoring and sorting candidates...", state="running")
-            res2 = subprocess.run([sys.executable, "step2_scorer.py"], capture_output=True, text=True)
-            if res2.returncode != 0:
-                st.error(f"Error in step2_scorer.py (Exit Code: {res2.returncode})")
-                st.code(res2.stderr, language="bash")
-                status.update(label="Pipeline failed at Stage 2", state="error")
-                st.stop()
-            st.write("✔️ **Stage 2 (Scorer) Completed:**")
-            st.code(res2.stdout.strip())
-            
-            # Stage 3 Execution
-            status.update(label="Stage 3: Generating final ranked CSV...", state="running")
-            res3 = subprocess.run([sys.executable, "step3_final_csv.py"], capture_output=True, text=True)
-            if res3.returncode != 0:
-                st.error(f"Error in step3_final_csv.py (Exit Code: {res3.returncode})")
-                st.code(res3.stderr, language="bash")
-                status.update(label="Pipeline failed at Stage 3", state="error")
-                st.stop()
-            st.write("✔️ **Stage 3 (Export) Completed:**")
-            st.code(res3.stdout.strip())
-            
-            status.update(label="Pipeline execution completed successfully!", state="complete")
-            
-        st.success("🎉 Pipeline executed successfully!")
+    # Use st.status to show step-by-step execution progress nicely
+    with st.status("Executing pipeline stages...", expanded=True) as status:
+        
+        # Stage 1 Execution
+        status.update(label="Stage 1: Filtering candidates...", state="running")
+        res1 = subprocess.run([sys.executable, "step1_filter.py"], capture_output=True, text=True)
+        if res1.returncode != 0:
+            st.error(f"Error in step1_filter.py (Exit Code: {res1.returncode})")
+            st.code(res1.stderr, language="bash")
+            status.update(label="Pipeline failed at Stage 1", state="error")
+            st.stop()
+        st.write("✔️ **Stage 1 (Filter) Completed:**")
+        st.code(res1.stdout.strip())
+        
+        # Stage 2 Execution
+        status.update(label="Stage 2: Scoring and sorting candidates...", state="running")
+        res2 = subprocess.run([sys.executable, "step2_scorer.py"], capture_output=True, text=True)
+        if res2.returncode != 0:
+            st.error(f"Error in step2_scorer.py (Exit Code: {res2.returncode})")
+            st.code(res2.stderr, language="bash")
+            status.update(label="Pipeline failed at Stage 2", state="error")
+            st.stop()
+        st.write("✔️ **Stage 2 (Scorer) Completed:**")
+        st.code(res2.stdout.strip())
+        
+        # Stage 3 Execution
+        status.update(label="Stage 3: Generating final ranked CSV...", state="running")
+        res3 = subprocess.run([sys.executable, "step3_final_csv.py"], capture_output=True, text=True)
+        if res3.returncode != 0:
+            st.error(f"Error in step3_final_csv.py (Exit Code: {res3.returncode})")
+            st.code(res3.stderr, language="bash")
+            status.update(label="Pipeline failed at Stage 3", state="error")
+            st.stop()
+        st.write("✔️ **Stage 3 (Export) Completed:**")
+        st.code(res3.stdout.strip())
+        
+        status.update(label="Pipeline execution completed successfully!", state="complete")
+        
+    st.success("🎉 Pipeline executed successfully!")
 
 st.markdown("---")
 
