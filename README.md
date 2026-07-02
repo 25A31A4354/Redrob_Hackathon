@@ -50,7 +50,7 @@ python step3_final_csv.py
 ### Running the Streamlit App (Recommended)
 Launch the interactive Streamlit user interface locally to execute the pipeline visually:
 ```bash
-streamlit run app.py
+streamlit run streamlit_app.py
 ```
 This launches a browser window where you can:
 1. View the pipeline architecture.
