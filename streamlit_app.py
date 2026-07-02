@@ -128,23 +128,24 @@ if st.button("Execute Ranking Pipeline", type="primary", use_container_width=Tru
             status.update(label="Pipeline execution completed successfully!", state="complete")
             
         st.success("🎉 Pipeline executed successfully!")
+
+st.markdown("---")
+
+# Load and display results automatically if they exist
+csv_file = "team_submission.csv"
+if os.path.exists(csv_file):
+    st.write("### 📊 Final Ranked Candidates (Top 100)")
+    df = pd.read_csv(csv_file)
+    st.dataframe(df, use_container_width=True)
     
-    # Load and display results
-    csv_file = "team_submission.csv"
-    if os.path.exists(csv_file):
-        df = pd.read_csv(csv_file)
-        
-        st.write("### 📊 Final Ranked Candidates (Top 100)")
-        st.dataframe(df, use_container_width=True)
-        
-        # Download Button
-        with open(csv_file, "rb") as file:
-            st.download_button(
-                label="📥 Download team_submission.csv",
-                data=file,
-                file_name="team_submission.csv",
-                mime="text/csv",
-                use_container_width=True
-            )
-    else:
-        st.error("Output file team_submission.csv was not found.")
+    # Download Button
+    with open(csv_file, "rb") as file:
+        st.download_button(
+            label="📥 Download team_submission.csv",
+            data=file,
+            file_name="team_submission.csv",
+            mime="text/csv",
+            use_container_width=True
+        )
+else:
+    st.info("No submission results found yet. Run the pipeline locally to generate and commit the results.")
