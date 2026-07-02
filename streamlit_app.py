@@ -12,37 +12,35 @@ st.set_page_config(
 )
 
 # Custom Styling
-st.markdown("""
-    <style>
-    .main-header {
-        font-size: 2.5rem;
-        font-weight: 700;
-        color: #1E3A8A;
-        margin-bottom: 0.5rem;
-    }
-    .sub-header {
-        font-size: 1.1rem;
-        color: #4B5563;
-        margin-bottom: 2rem;
-    }
-    .stage-card {
-        background-color: #F3F4F6;
-        padding: 1.2rem;
-        border-radius: 8px;
-        border-left: 5px solid #2563EB;
-        margin-bottom: 1rem;
-    }
-    .stage-title {
-        font-weight: 600;
-        color: #1E3A8A;
-        margin-bottom: 0.3rem;
-    }
-    .stage-desc {
-        font-size: 0.9rem;
-        color: #374151;
-    }
-    </style>
-""", unsafe_html=True)
+st.markdown("""<style>
+.main-header {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1E3A8A;
+    margin-bottom: 0.5rem;
+}
+.sub-header {
+    font-size: 1.1rem;
+    color: #4B5563;
+    margin-bottom: 2rem;
+}
+.stage-card {
+    background-color: #F3F4F6;
+    padding: 1.2rem;
+    border-radius: 8px;
+    border-left: 5px solid #2563EB;
+    margin-bottom: 1rem;
+}
+.stage-title {
+    font-weight: 600;
+    color: #1E3A8A;
+    margin-bottom: 0.3rem;
+}
+.stage-desc {
+    font-size: 0.9rem;
+    color: #374151;
+}
+</style>""", unsafe_html=True)
 
 # App Title & Description
 st.markdown('<div class="main-header">🎯 Redrob Candidate Discovery</div>', unsafe_html=True)
@@ -54,34 +52,28 @@ st.write("### ⚙️ Pipeline Architecture")
 col1, col2, col3 = st.columns(3)
 
 with col1:
-    st.markdown("""
-        <div class="stage-card">
-            <div class="stage-title">1. Filter</div>
-            <div class="stage-desc">
-                Removes candidates inactive for > 6 months or working in HR, Marketing, or Sales roles.
-            </div>
-        </div>
-    """, unsafe_html=True)
+    st.markdown("""<div class="stage-card">
+    <div class="stage-title">1. Filter</div>
+    <div class="stage-desc">
+        Removes candidates inactive for > 6 months or working in HR, Marketing, or Sales roles.
+    </div>
+</div>""", unsafe_html=True)
 
 with col2:
-    st.markdown("""
-        <div class="stage-card">
-            <div class="stage-title">2. Score</div>
-            <div class="stage-desc">
-                Calculates weights for location matches, experience (4-10 yrs), GitHub score, and career history.
-            </div>
-        </div>
-    """, unsafe_html=True)
+    st.markdown("""<div class="stage-card">
+    <div class="stage-title">2. Score</div>
+    <div class="stage-desc">
+        Calculates weights for location matches, experience (4-10 yrs), GitHub score, and career history.
+    </div>
+</div>""", unsafe_html=True)
 
 with col3:
-    st.markdown("""
-        <div class="stage-card">
-            <div class="stage-title">3. Export</div>
-            <div class="stage-desc">
-                Selects the top 100 profiles, normalizes scores, generates summary reasonings, and exports to CSV.
-            </div>
-        </div>
-    """, unsafe_html=True)
+    st.markdown("""<div class="stage-card">
+    <div class="stage-title">3. Export</div>
+    <div class="stage-desc">
+        Selects the top 100 profiles, normalizes scores, generates summary reasonings, and exports to CSV.
+    </div>
+</div>""", unsafe_html=True)
 
 st.markdown("---")
 
